@@ -12,7 +12,9 @@ are fixed and only captures are resampled.
 
 Outputs (per corpus and model): pooled accuracy and balanced accuracy, which
 must equal split_cost.json; the first-revision interval; the stratified
-interval; and the share of first-revision resamples that omitted a class.
+interval; and, for the first-revision bootstrap, the share of resamples that
+missed a class but were scored and the share that held a single class and
+were discarded.
 """
 from __future__ import annotations
 
@@ -56,21 +58,25 @@ def strata_boot(y, p, cap, B=1000, seed=0):
 
 
 def omitted_share(y, cap, B=1000, seed=0):
-    """Share of plain capture resamples (as in cluster_boot) missing a class."""
+    """How the plain capture bootstrap of the first revision (cluster_boot)
+    treated resamples that miss a class. Returns two shares of all B
+    resamples: those that kept at least two classes but missed one and were
+    scored over the classes present, and those that contained a single class
+    and were discarded."""
     rng = np.random.default_rng(seed)
     caps = np.unique(cap)
     idx_of = {c: np.where(cap == c)[0] for c in caps}
     k = len(np.unique(y))
-    miss = kept = 0
+    scored = single = 0
     for _ in range(B):
         pick = rng.choice(caps, len(caps), replace=True)
         ii = np.concatenate([idx_of[c] for c in pick])
         n = len(np.unique(y[ii]))
         if n < 2:
-            continue
-        kept += 1
-        miss += n < k
-    return miss / kept if kept else float("nan")
+            single += 1
+        elif n < k:
+            scored += 1
+    return scored / B, single / B
 
 
 def loco(r, capture, m):
@@ -128,15 +134,17 @@ def main():
                 cc = np.asarray(cp)[done].astype(str)
                 mm = metrics(yy, pp)
                 strat, strata = strata_boot(yy, pp, cc)
+                om_scored, om_single = omitted_share(yy, cc)
                 out[k] = {"acc": mm["acc"], "bal": mm["bal"],
                           "ci_plain": cluster_boot(yy, pp, cc),
                           "ci_strat": strat, "strata": strata,
-                          "omitted_share": omitted_share(yy, cc),
+                          "omitted_share": om_scored,
+                          "single_class_share": om_single,
                           "seconds": round(time.time() - t0, 1)}
                 outp.write_text(json.dumps(out, indent=1))
-                log.info("%-22s bal %.4f plain %s strat %s omit %.3f", k, mm["bal"],
+                log.info("%-22s bal %.4f plain %s strat %s omit %.3f single %.3f", k, mm["bal"],
                          np.round(out[k]["ci_plain"], 3), np.round(strat, 3),
-                         out[k]["omitted_share"])
+                         om_scored, om_single)
 
 
 if __name__ == "__main__":

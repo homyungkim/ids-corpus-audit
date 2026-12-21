@@ -18,7 +18,8 @@
    "fdi": 2
   },
   "omitted_share": 0.175,
-  "seconds": 117.7
+  "single_class_share": 0.0,
+  "seconds": 107.9
  },
  "hassler/rf": {
   "acc": 0.461825,
@@ -39,7 +40,8 @@
    "fdi": 2
   },
   "omitted_share": 0.175,
-  "seconds": 94.0
+  "single_class_share": 0.0,
+  "seconds": 110.7
  },
  "hassler/xgb": {
   "acc": 0.464025,
@@ -60,7 +62,8 @@
    "fdi": 2
   },
   "omitted_share": 0.175,
-  "seconds": 136.8
+  "single_class_share": 0.0,
+  "seconds": 106.1
  },
  "hassler/mlp": {
   "acc": 0.44195,
@@ -81,7 +84,8 @@
    "fdi": 2
   },
   "omitted_share": 0.175,
-  "seconds": 280.4
+  "single_class_share": 0.0,
+  "seconds": 98.2
  },
  "hassler/cnn": {
   "acc": 0.407,
@@ -102,7 +106,8 @@
    "fdi": 2
   },
   "omitted_share": 0.175,
-  "seconds": 142.7
+  "single_class_share": 0.0,
+  "seconds": 100.7
  },
  "mavlink/lr": {
   "acc": 0.5118712273641851,
@@ -120,7 +125,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 36.7
+  "single_class_share": 0.099,
+  "seconds": 33.9
  },
  "mavlink/rf": {
   "acc": 0.8334507042253522,
@@ -138,7 +144,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 63.2
+  "single_class_share": 0.099,
+  "seconds": 35.6
  },
  "mavlink/xgb": {
   "acc": 0.9569919517102615,
@@ -156,7 +163,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 47.9
+  "single_class_share": 0.099,
+  "seconds": 35.1
  },
  "mavlink/mlp": {
   "acc": 0.8317907444668008,
@@ -174,7 +182,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 64.4
+  "single_class_share": 0.099,
+  "seconds": 36.4
  },
  "mavlink/cnn": {
   "acc": 0.7262072434607646,
@@ -192,7 +201,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 55.8
+  "single_class_share": 0.099,
+  "seconds": 32.6
  },
  "hai/lr": {
   "acc": 0.9949,
@@ -210,7 +220,8 @@
    "normal": 3
   },
   "omitted_share": 0.0,
-  "seconds": 118.3
+  "single_class_share": 0.001,
+  "seconds": 109.2
  },
  "hai/rf": {
   "acc": 0.9938833333333333,
@@ -228,7 +239,8 @@
    "normal": 3
   },
   "omitted_share": 0.0,
-  "seconds": 274.1
+  "single_class_share": 0.001,
+  "seconds": 105.1
  },
  "hai/xgb": {
   "acc": 0.99385,
@@ -246,7 +258,8 @@
    "normal": 3
   },
   "omitted_share": 0.0,
-  "seconds": 112.2
+  "single_class_share": 0.001,
+  "seconds": 103.0
  },
  "hai/mlp": {
   "acc": 0.9937833333333334,
@@ -264,7 +277,8 @@
    "normal": 3
   },
   "omitted_share": 0.0,
-  "seconds": 157.7
+  "single_class_share": 0.001,
+  "seconds": 101.9
  },
  "hai/cnn": {
   "acc": 0.9949166666666667,
@@ -282,7 +296,8 @@
    "normal": 3
   },
   "omitted_share": 0.0,
-  "seconds": 137.4
+  "single_class_share": 0.001,
+  "seconds": 107.8
  },
  "hai_merged/lr": {
   "acc": 0.9949333333333333,
@@ -300,7 +315,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 117.4
+  "single_class_share": 0.0,
+  "seconds": 109.5
  },
  "hai_merged/rf": {
   "acc": 0.9931166666666666,
@@ -318,7 +334,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 266.8
+  "single_class_share": 0.0,
+  "seconds": 109.6
  },
  "hai_merged/xgb": {
   "acc": 0.9939,
@@ -336,7 +353,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 129.1
+  "single_class_share": 0.0,
+  "seconds": 109.3
  },
  "hai_merged/mlp": {
   "acc": 0.9931666666666666,
@@ -354,7 +372,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 165.2
+  "single_class_share": 0.0,
+  "seconds": 114.5
  },
  "hai_merged/cnn": {
   "acc": 0.99475,
@@ -372,7 +391,8 @@
    "normal": 2
   },
   "omitted_share": 0.0,
-  "seconds": 146.9
+  "single_class_share": 0.0,
+  "seconds": 123.5
  },
  "uavcan/lr": {
   "acc": 0.6175833333333334,
@@ -389,7 +409,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 120.3
+  "single_class_share": 0.0,
+  "seconds": 118.4
  },
  "uavcan/rf": {
   "acc": 0.82645,
@@ -406,7 +427,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 148.1
+  "single_class_share": 0.0,
+  "seconds": 116.3
  },
  "uavcan/xgb": {
   "acc": 0.8359666666666666,
@@ -423,7 +445,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 130.0
+  "single_class_share": 0.0,
+  "seconds": 114.3
  },
  "uavcan/mlp": {
   "acc": 0.8369333333333333,
@@ -440,7 +463,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 184.1
+  "single_class_share": 0.0,
+  "seconds": 114.6
  },
  "uavcan/cnn": {
   "acc": 0.82055,
@@ -457,7 +481,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 123.5
+  "single_class_share": 0.0,
+  "seconds": 111.9
  },
  "lumi/lr": {
   "acc": 0.52285,
@@ -474,7 +499,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 121.5
+  "single_class_share": 0.0,
+  "seconds": 109.5
  },
  "lumi/rf": {
   "acc": 0.8442,
@@ -491,7 +517,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 136.9
+  "single_class_share": 0.0,
+  "seconds": 109.1
  },
  "lumi/xgb": {
   "acc": 0.8636166666666667,
@@ -508,7 +535,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 110.4
+  "single_class_share": 0.0,
+  "seconds": 113.3
  },
  "lumi/mlp": {
   "acc": 0.8537666666666667,
@@ -525,7 +553,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 225.1
+  "single_class_share": 0.0,
+  "seconds": 124.0
  },
  "lumi/cnn": {
   "acc": 0.7985166666666667,
@@ -542,7 +571,8 @@
    "attack|normal": 10
   },
   "omitted_share": 0.0,
-  "seconds": 129.2
+  "single_class_share": 0.0,
+  "seconds": 119.0
  },
  "shadow/lr": {
   "acc": 0.9908390068081698,
@@ -560,7 +590,8 @@
    "benign": 14
   },
   "omitted_share": 0.0,
-  "seconds": 41.4
+  "single_class_share": 0.0,
+  "seconds": 42.0
  },
  "shadow/rf": {
   "acc": 0.9948938726471767,
@@ -578,7 +609,8 @@
    "benign": 14
   },
   "omitted_share": 0.0,
-  "seconds": 88.2
+  "single_class_share": 0.0,
+  "seconds": 39.2
  },
  "shadow/xgb": {
   "acc": 0.9939427312775331,
@@ -596,7 +628,8 @@
    "benign": 14
   },
   "omitted_share": 0.0,
-  "seconds": 43.4
+  "single_class_share": 0.0,
+  "seconds": 34.9
  },
  "shadow/mlp": {
   "acc": 0.9920404485382459,
@@ -614,7 +647,8 @@
    "benign": 14
   },
   "omitted_share": 0.0,
-  "seconds": 82.5
+  "single_class_share": 0.0,
+  "seconds": 36.3
  },
  "shadow/cnn": {
   "acc": 0.9808770524629555,
@@ -632,6 +666,7 @@
    "benign": 14
   },
   "omitted_share": 0.0,
-  "seconds": 55.0
+  "single_class_share": 0.0,
+  "seconds": 38.9
  }
 }

@@ -53,7 +53,7 @@ cache to force a fresh load.
 
 | Script | Manuscript | What it measures |
 |---|---|---|
-| `rev_loco_boot.py` | Table 11, Section 3.4 | leave-one-capture-out again, storing the out-of-fold predictions; 95 % intervals from a capture bootstrap stratified by the set of classes each capture contains (every resample contains every class), next to the first-revision interval and the share of first-revision resamples that omitted a class |
+| `rev_loco_boot.py` | Table 11, Section 3.4 | leave-one-capture-out again, storing the out-of-fold predictions; 95 % intervals from a capture bootstrap stratified by the set of classes each capture contains (every resample contains every class), next to the first-revision interval; for that first-revision bootstrap it also reports the share of resamples that missed a class but were scored (`omitted_share`) and the share that held a single class and were discarded (`single_class_share`) |
 | `rev_fusion_reuse.py` | Section 4.1 (Table 7) | share of held-out cyber rows whose physical partner is also paired with a training row, for the time, uniform random and class-block pairings |
 
 ```bash
