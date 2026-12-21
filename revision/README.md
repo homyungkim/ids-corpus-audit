@@ -57,9 +57,11 @@ cache to force a fresh load.
 | `rev_fusion_reuse.py` | Section 4.1 (Table 7) | share of held-out cyber rows whose physical partner is also paired with a training row |
 
 ```bash
-python3 rev_loco_boot.py "${FLAGS[@]}" --out ../runs/revision2/loco_boot.json --preds ../runs/revision2/preds
+python3 rev_loco_boot.py "${FLAGS[@]}" --out ../runs/revision2/loco_boot.json --preds ../runs/revision2/loco_preds
 python3 rev_fusion_reuse.py /path/Dataset_T-ITS.csv > ../runs/revision2/fusion_reuse.json
 ```
 
-The pooled point estimates of `rev_loco_boot.py` equal those of `split_cost.json`;
-only the intervals change. Predictions are stored as compressed `.npz` files.
+The pooled point estimates of `rev_loco_boot.py` agree with those of `split_cost.json`
+to within 0.001 (largest differences: MLP on UAVCAN 2022, 0.0009, and on LUMI, 0.0005;
+CPU training of the MLP and the LR solver are not bit-identical across library versions).
+Table 11 keeps the `split_cost.json` point estimates and takes the intervals from this rerun. Predictions are stored as compressed `.npz` files.
