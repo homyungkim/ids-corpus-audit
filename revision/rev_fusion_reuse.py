@@ -1,6 +1,7 @@
 """Second revision (Reviewer 2, comment 3): share of held-out cyber rows whose
-physical partner is also paired with a training row, for the time and
-class-block pairings of rev_fusion.py, over the five usable seeds it uses."""
+physical partner is also paired with a training row, for the time, uniform
+random and class-block pairings of rev_fusion.py, over the five usable seeds
+it uses (the random pairing is redrawn per seed exactly as rev_fusion.py does)."""
 import sys, json, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from rev_fusion import build
@@ -16,9 +17,11 @@ time_idx = o[j]                       # global physical row index per cyber row
 off = np.cumsum([0]+[len(p) for p in d["P"]])
 cb = np.concatenate([off[i] + np.clip(np.round(np.linspace(0, len(d["P"][i])-1, len(d["C"][i]))).astype(int), 0, len(d["P"][i])-1) for i in range(len(d["C"]))])
 out = {}
-for name, idx in (("time", time_idx), ("class_block", cb)):
+nP = len(Pt)
+for name, fixed in (("time", time_idx), ("random", None), ("class_block", cb)):
     shares = []
     for seed in range(50):
+        idx = fixed if fixed is not None else np.random.default_rng(seed).integers(0, nP, len(y))
         tr, te = next(GroupShuffleSplit(1, test_size=0.3, random_state=seed).split(y, y, g))
         if len(set(y[te])) < len(set(y)): continue
         used = set(idx[tr].tolist())

@@ -3,6 +3,10 @@
   "share_test_rows_partner_also_in_train": 0.03258754256580795,
   "n": 5
  },
+ "random": {
+  "share_test_rows_partner_also_in_train": 0.964491147555886,
+  "n": 5
+ },
  "class_block": {
   "share_test_rows_partner_also_in_train": 0.0018095819472374105,
   "n": 5
