@@ -48,3 +48,18 @@ it the convolutional network under leave-one-capture-out.
 
 Loaded corpora are cached in `revision/cache/` (not committed); delete the
 cache to force a fresh load.
+
+## Second revision (COMNET-D-26-07272R1)
+
+| Script | Manuscript | What it measures |
+|---|---|---|
+| `rev_loco_boot.py` | Table 11, Section 3.4 | leave-one-capture-out again, storing the out-of-fold predictions; 95 % intervals from a capture bootstrap stratified by the set of classes each capture contains (every resample contains every class), next to the first-revision interval and the share of first-revision resamples that omitted a class |
+| `rev_fusion_reuse.py` | Section 4.1 (Table 7) | share of held-out cyber rows whose physical partner is also paired with a training row |
+
+```bash
+python3 rev_loco_boot.py "${FLAGS[@]}" --out ../runs/revision2/loco_boot.json --preds ../runs/revision2/preds
+python3 rev_fusion_reuse.py /path/Dataset_T-ITS.csv > ../runs/revision2/fusion_reuse.json
+```
+
+The pooled point estimates of `rev_loco_boot.py` equal those of `split_cost.json`;
+only the intervals change. Predictions are stored as compressed `.npz` files.
